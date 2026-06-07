@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Blog — {{ profile.full_name|default:"Portfolio" }}{% endblock %}
+
+{% block content %}
+<div style="padding-top:112px;padding-bottom:80px;" class="container mx-auto px-4 md:px-6">
+
+  <div class="text-center mb-16 animate-on-scroll">
+    <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// writing</span>
+    <h1 class="text-4xl md:text-6xl font-black tracking-tighter mb-6">Blog</h1>
+    <p class="text-gray-400 text-lg max-w-xl mx-auto">Thoughts on engineering, architecture, and the craft of building software that lasts.</p>
+    <div class="section-divider"></div>
+  </div>
+
+  {% if posts %}
+  <div class="max-w-2xl mx-auto space-y-6">
+    {% for post in posts %}
+    <a href="/blog/{{ post.slug }}/" class="card project-card block animate-on-scroll" style="text-decoration:none;overflow:hidden;transition-delay:{{ forloop.counter0 }}0ms">
+      {% if post.featured_image_url %}
+      <div class="project-thumb" style="aspect-ratio:16/9;overflow:hidden;">
+        <img src="{{ post.featured_image_url }}" alt="{{ post.title }}" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      {% endif %}
+      <div style="padding:24px;">
+        <div style="display:flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:12px;">
+          <span style="display:flex;align-items:center;gap:4px;">
+            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            {{ post.published_date|date:"F j, Y" }}
+          </span>
+          {% if post.author %}<span>by {{ post.author }}</span>{% endif %}
+        </div>
+        <h2 class="font-bold text-xl mb-3 leading-snug">{{ post.title }}</h2>
+        <p class="text-gray-400 text-sm leading-relaxed" style="-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;">{{ post.short_description }}</p>
+        <div class="font-mono text-xs text-purple-400 mt-4" style="opacity:0;transition:opacity 0.2s;">Read more →</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-20 text-gray-500">No posts yet. Check back soon.</div>
+  {% endif %}
+</div>
+{% endblock %}

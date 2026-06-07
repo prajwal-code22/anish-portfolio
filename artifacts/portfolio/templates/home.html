@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ===== HERO ===== -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden grid-bg">
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#080808]"></div>
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+
+  <div class="relative z-10 container mx-auto px-4 md:px-6 text-center">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/5 text-purple-400 font-mono text-xs mb-8" style="backdrop-filter:blur(8px)">
+      <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+      Available for work
+    </div>
+
+    <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 leading-none">
+      Hi, I'm <span style="background:linear-gradient(135deg,#7c3aed,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">{{ first_name|default:"Alex" }}</span>
+    </h1>
+
+    <!-- Typing animation -->
+    <div class="text-2xl md:text-3xl font-semibold text-gray-400 mb-6 h-10 flex items-center justify-center gap-1">
+      <span
+        id="typing-text"
+        data-texts='["{{ profile.professional_title|default:"Full Stack Developer"|escapejs }}", "{{ profile.designation|default:"Software Engineer"|escapejs }}", "Open Source Contributor", "Problem Solver"]'
+      ></span><span class="cursor text-purple-400">|</span>
+    </div>
+
+    <p class="max-w-2xl mx-auto text-lg text-gray-400 mb-10 leading-relaxed">
+      {{ profile.short_bio|default:"Building elegant, high-performance web applications that solve real problems." }}
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="#projects" class="btn-primary">
+        View My Work
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#contact" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+        Contact Me
+      </a>
+      {% if profile.resume_url %}
+      <a href="{{ profile.resume_url }}" target="_blank" rel="noreferrer" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Resume
+      </a>
+      {% endif %}
+    </div>
+
+    <!-- Social links -->
+    <div class="flex items-center justify-center gap-6 mt-10">
+      {% if profile.github_url %}
+      <a href="{{ profile.github_url }}" target="_blank" rel="noreferrer" class="text-gray-500 hover:text-white transition-all hover:scale-110 transform">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      {% endif %}
+      {% if profile.linkedin_url %}
+      <a href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer" class="text-gray-500 hover:text-white transition-all hover:scale-110 transform">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      {% endif %}
+      {% if profile.twitter_url %}
+      <a href="{{ profile.twitter_url }}" target="_blank" rel="noreferrer" class="text-gray-500 hover:text-white transition-all hover:scale-110 transform">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+      </a>
+      {% endif %}
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500">
+      <span class="font-mono text-xs tracking-widest">SCROLL</span>
+      <div class="bounce-down">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section id="stats-section" class="border-y border-white/5 bg-white/[0.02] py-12">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-4xl font-black"><span data-counter="{{ stats.total_projects }}">0</span>+</div>
+        <div class="font-mono text-xs text-gray-500 mt-1">Projects Shipped</div>
+      </div>
+      <div>
+        <div class="text-4xl font-black"><span data-counter="{{ stats.years_of_experience }}">0</span>+</div>
+        <div class="font-mono text-xs text-gray-500 mt-1">Years Experience</div>
+      </div>
+      <div>
+        <div class="text-4xl font-black"><span data-counter="{{ stats.total_skills }}">0</span>+</div>
+        <div class="font-mono text-xs text-gray-500 mt-1">Technologies</div>
+      </div>
+      <div>
+        <div class="text-4xl font-black"><span data-counter="{{ stats.total_testimonials }}">0</span></div>
+        <div class="font-mono text-xs text-gray-500 mt-1">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="py-24 container mx-auto px-4 md:px-6">
+  <div class="text-center mb-16 animate-on-scroll">
+    <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// about_me</span>
+    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Who I Am</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <!-- Avatar -->
+    <div class="animate-on-scroll from-left">
+      <div class="relative mx-auto" style="width:288px;height:288px;">
+        <div style="position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(167,139,250,0.2));transform:rotate(6deg);filter:blur(4px);"></div>
+        <div class="card relative" style="width:100%;height:100%;overflow:hidden;border-radius:16px;">
+          {% if profile.profile_image_url %}
+          <img src="{{ profile.profile_image_url }}" alt="{{ profile.full_name }}" style="width:100%;height:100%;object-fit:cover;">
+          {% else %}
+          <div class="img-placeholder">{{ profile.full_name|slice:":1"|upper }}{{ profile.full_name|slice:"-1"|upper }}</div>
+          {% endif %}
+        </div>
+        <div style="position:absolute;bottom:-16px;right:-16px;padding:8px 16px;border-radius:12px;background:#111;border:1px solid rgba(255,255,255,0.1);font-family:'Space Mono',monospace;font-size:11px;color:#a78bfa;white-space:nowrap;">
+          &lt;available_for_hire /&gt;
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="animate-on-scroll from-right space-y-6">
+      <div>
+        <h3 class="text-2xl font-bold mb-1">{{ profile.full_name }}</h3>
+        <p class="text-purple-400 font-medium">{{ profile.designation }}</p>
+      </div>
+      <p class="text-gray-400 leading-relaxed">{{ profile.about_content|default:profile.short_bio }}</p>
+
+      <div class="space-y-3">
+        {% if profile.email %}
+        <div class="flex items-center gap-3 text-sm">
+          <svg class="text-purple-400 flex-shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+          <span class="text-gray-400">{{ profile.email }}</span>
+        </div>
+        {% endif %}
+        {% if profile.phone %}
+        <div class="flex items-center gap-3 text-sm">
+          <svg class="text-purple-400 flex-shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 13 19.79 19.79 0 011 4.18 2 2 0 012.98 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <span class="text-gray-400">{{ profile.phone }}</span>
+        </div>
+        {% endif %}
+        {% if profile.address %}
+        <div class="flex items-center gap-3 text-sm">
+          <svg class="text-purple-400 flex-shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="text-gray-400">{{ profile.address }}</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="flex gap-3 flex-wrap">
+        {% if profile.github_url %}
+        <a href="{{ profile.github_url }}" target="_blank" class="btn-outline text-sm py-2 px-4">GitHub</a>
+        {% endif %}
+        {% if profile.linkedin_url %}
+        <a href="{{ profile.linkedin_url }}" target="_blank" class="btn-outline text-sm py-2 px-4">LinkedIn</a>
+        {% endif %}
+        {% if profile.resume_url %}
+        <a href="{{ profile.resume_url }}" target="_blank" class="btn-primary text-sm py-2 px-4">Download CV</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="py-24 bg-white/[0.02]">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="text-center mb-16 animate-on-scroll">
+      <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// my_stack</span>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Skills &amp; Expertise</h2>
+      <p class="mt-4 text-gray-500 max-w-xl mx-auto">Technologies I work with every day</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for category, skills in skills_by_category.items %}
+      <div class="card p-6 animate-on-scroll" style="transition-delay: {{ forloop.counter0 }}00ms">
+        <h3 class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-5 flex items-center gap-2">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          {{ category }}
+        </h3>
+        {% for skill in skills %}
+        <div class="skill-bar-wrap mb-4">
+          <div class="flex justify-between text-sm mb-2">
+            <span class="font-medium text-gray-200">{{ skill.name }}</span>
+            <span class="font-mono text-xs text-purple-400">{{ skill.percentage }}%</span>
+          </div>
+          <div style="height:6px;background:rgba(255,255,255,0.08);border-radius:9999px;overflow:hidden;">
+            <div class="skill-bar-fill" data-pct="{{ skill.percentage }}"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" class="py-24 container mx-auto px-4 md:px-6">
+  <div class="text-center mb-16 animate-on-scroll">
+    <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// career</span>
+    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Work Experience</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="relative max-w-2xl mx-auto">
+    <div style="position:absolute;left:32px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(124,58,237,0.5),rgba(124,58,237,0.1),transparent);"></div>
+    <div class="space-y-8">
+      {% for exp in experiences %}
+      <div class="relative animate-on-scroll from-left" style="padding-left:80px;transition-delay:{{ forloop.counter0 }}00ms">
+        <div style="position:absolute;left:21px;top:24px;width:24px;height:24px;border-radius:9999px;border:2px solid #7c3aed;background:#080808;display:flex;align-items:center;justify-content:center;">
+          <div style="width:8px;height:8px;border-radius:9999px;background:#7c3aed;"></div>
+        </div>
+        <div class="card p-6">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-lg">{{ exp.position }}</h3>
+              <p class="text-purple-400 font-medium text-sm">{{ exp.company_name }}</p>
+            </div>
+            <div class="text-right">
+              <span class="font-mono text-xs text-gray-500">{{ exp.start_date }} — {% if exp.is_current %}Present{% else %}{{ exp.end_date|default:"" }}{% endif %}</span>
+              {% if exp.is_current %}
+              <div class="flex justify-end mt-1">
+                <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;background:rgba(124,58,237,0.1);color:#a78bfa;font-family:'Space Mono',monospace;font-size:11px;">
+                  <span style="width:6px;height:6px;border-radius:9999px;background:#7c3aed;animation:pulse 2s infinite;"></span> Current
+                </span>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          {% if exp.description %}
+          <p class="text-gray-400 text-sm leading-relaxed">{{ exp.description }}</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" class="py-24 bg-white/[0.02]">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="text-center mb-16 animate-on-scroll">
+      <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// academic</span>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Education</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="relative max-w-2xl mx-auto">
+      <div style="position:absolute;left:32px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(167,139,250,0.5),rgba(167,139,250,0.1),transparent);"></div>
+      <div class="space-y-8">
+        {% for edu in education %}
+        <div class="relative animate-on-scroll from-left" style="padding-left:80px;transition-delay:{{ forloop.counter0 }}00ms">
+          <div style="position:absolute;left:21px;top:24px;width:24px;height:24px;border-radius:9999px;border:2px solid #a78bfa;background:#080808;display:flex;align-items:center;justify-content:center;">
+            <div style="width:8px;height:8px;border-radius:9999px;background:#a78bfa;"></div>
+          </div>
+          <div class="card p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="font-bold text-lg">{{ edu.institution }}</h3>
+                <p class="text-purple-400 font-medium text-sm">{{ edu.degree }}</p>
+                {% if edu.faculty %}<p class="text-gray-500 text-xs">{{ edu.faculty }}</p>{% endif %}
+              </div>
+              <span class="font-mono text-xs text-gray-500">{{ edu.start_year }} — {{ edu.end_year|default:"Present" }}</span>
+            </div>
+            {% if edu.description %}<p class="text-gray-400 text-sm leading-relaxed">{{ edu.description }}</p>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="py-24 container mx-auto px-4 md:px-6">
+  <div class="text-center mb-16 animate-on-scroll">
+    <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// what_i_do</span>
+    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Services</h2>
+    <p class="mt-4 text-gray-500 max-w-xl mx-auto">How I can help your business grow</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for service in services %}
+    <div class="card p-6 animate-on-scroll" style="transition-delay:{{ forloop.counter0 }}0ms">
+      <div style="width:48px;height:48px;border-radius:12px;background:rgba(124,58,237,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+        <svg width="24" height="24" fill="none" stroke="#7c3aed" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3 class="font-bold text-lg mb-2">{{ service.title }}</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">{{ service.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="py-24 bg-white/[0.02]">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="text-center mb-16 animate-on-scroll">
+      <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// featured_work</span>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Projects</h2>
+      <p class="mt-4 text-gray-500 max-w-xl mx-auto">Things I've built that I'm proud of</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for project in featured_projects %}
+      <a href="/projects/{{ project.slug }}/" class="card project-card block animate-on-scroll" style="transition-delay:{{ forloop.counter0 }}00ms;text-decoration:none;">
+        <div class="project-thumb" style="aspect-ratio:16/9;background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(167,139,250,0.05));border-radius:16px 16px 0 0;">
+          {% if project.thumbnail_url %}
+          <img src="{{ project.thumbnail_url }}" alt="{{ project.title }}" style="width:100%;height:100%;object-fit:cover;">
+          {% else %}
+          <div class="img-placeholder" style="border-radius:16px 16px 0 0;">{{ project.title|slice:":2"|upper }}</div>
+          {% endif %}
+          <div class="project-overlay">
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()"
+               style="padding:8px;border-radius:9999px;background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);color:white;display:flex;align-items:center;">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            {% endif %}
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()"
+               style="padding:8px;border-radius:9999px;background:rgba(255,255,255,0.1);backdrop-filter:blur(4px);color:white;display:flex;align-items:center;">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+        <div style="padding:20px">
+          <h3 class="font-bold text-lg mb-2" style="transition:color 0.2s;">{{ project.title }}</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4" style="-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;">{{ project.short_description }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            {% for tech in project.technologies|slice:":4" %}
+            <span class="badge">{{ tech }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-12">
+      <a href="/projects/" class="btn-outline">
+        View All Projects
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+{% if testimonials %}
+<section class="py-24 container mx-auto px-4 md:px-6">
+  <div class="text-center mb-16 animate-on-scroll">
+    <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// clients</span>
+    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">What People Say</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="max-w-3xl mx-auto">
+    <div class="card p-8 md:p-10 relative animate-on-scroll" style="transition:opacity 0.3s,transform 0.3s;">
+      <div id="testimonial-card" style="transition:opacity 0.3s,transform 0.3s;min-height:200px;"></div>
+    </div>
+    <div class="flex items-center justify-center gap-4 mt-8">
+      <button id="testimonial-prev" style="padding:8px;border-radius:9999px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(124,58,237,0.5)';this.style.color='#a78bfa'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.color='rgba(255,255,255,0.5)'">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div id="testimonial-dots" style="display:flex;gap:8px;"></div>
+      <button id="testimonial-next" style="padding:8px;border-radius:9999px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='rgba(124,58,237,0.5)';this.style.color='#a78bfa'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.color='rgba(255,255,255,0.5)'">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ===== BLOG PREVIEW ===== -->
+{% if blog_posts %}
+<section id="blog" class="py-24 bg-white/[0.02]">
+  <div class="container mx-auto px-4 md:px-6">
+    <div class="text-center mb-16 animate-on-scroll">
+      <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// thoughts</span>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">From the Blog</h2>
+      <p class="mt-4 text-gray-500 max-w-xl mx-auto">Writing about code, systems, and the craft of engineering</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      {% for post in blog_posts %}
+      <a href="/blog/{{ post.slug }}/" class="card block animate-on-scroll project-card" style="transition-delay:{{ forloop.counter0 }}00ms;text-decoration:none;overflow:hidden;">
+        {% if post.featured_image_url %}
+        <div class="project-thumb" style="aspect-ratio:16/9;overflow:hidden;">
+          <img src="{{ post.featured_image_url }}" alt="{{ post.title }}" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        {% endif %}
+        <div style="padding:20px">
+          <p class="font-mono text-xs text-gray-500 mb-3">{{ post.published_date|date:"F j, Y" }}</p>
+          <h3 class="font-bold text-base mb-2 leading-snug" style="transition:color 0.2s;">{{ post.title }}</h3>
+          <p class="text-gray-400 text-sm line-clamp-2" style="-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;">{{ post.short_description }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-12">
+      <a href="/blog/" class="btn-outline">
+        Read All Posts
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="py-24 container mx-auto px-4 md:px-6">
+  <div class="text-center mb-16 animate-on-scroll">
+    <span class="font-mono text-xs tracking-widest text-purple-400 uppercase mb-4 block">// get_in_touch</span>
+    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Contact Me</h2>
+    <p class="mt-4 text-gray-500 max-w-xl mx-auto">Have a project in mind? Let's talk.</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-16 max-w-4xl mx-auto">
+    <!-- Info -->
+    <div class="animate-on-scroll from-left space-y-8">
+      <div>
+        <h3 class="font-bold text-xl mb-4">Let's build something together</h3>
+        <p class="text-gray-400 leading-relaxed">Whether you have a project in mind, a question about my work, or just want to connect — my inbox is always open. I'll respond within 24 hours.</p>
+      </div>
+      <div class="space-y-4">
+        {% if profile.email %}
+        <a href="mailto:{{ profile.email }}" style="display:flex;align-items:center;gap:14px;text-decoration:none;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(124,58,237,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="16" height="16" fill="none" stroke="#7c3aed" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-gray-500">Email</p>
+            <p class="font-medium text-sm text-gray-200">{{ profile.email }}</p>
+          </div>
+        </a>
+        {% endif %}
+        {% if profile.phone %}
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(124,58,237,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="16" height="16" fill="none" stroke="#7c3aed" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 13 19.79 19.79 0 011 4.18 2 2 0 012.98 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-gray-500">Phone</p>
+            <p class="font-medium text-sm text-gray-200">{{ profile.phone }}</p>
+          </div>
+        </div>
+        {% endif %}
+        {% if profile.address %}
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(124,58,237,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="16" height="16" fill="none" stroke="#7c3aed" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="font-mono text-xs text-gray-500">Location</p>
+            <p class="font-medium text-sm text-gray-200">{{ profile.address }}</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="animate-on-scroll from-right">
+      {% csrf_token %}
+      <form id="contact-form" class="card p-6 space-y-4">
+        {% csrf_token %}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <label class="label">Name</label>
+            <input class="form-input" type="text" name="name" placeholder="Your name" required>
+          </div>
+          <div>
+            <label class="label">Email</label>
+            <input class="form-input" type="email" name="email" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div>
+          <label class="label">Subject</label>
+          <input class="form-input" type="text" name="subject" placeholder="What's this about?" required>
+        </div>
+        <div>
+          <label class="label">Message</label>
+          <textarea class="form-input" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
