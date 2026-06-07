@@ -1,0 +1,288 @@
+Create a complete production-ready Portfolio Website using Django 5, Django Template Language (DTL), Bootstrap 5, JavaScript, and SQLite/PostgreSQL.
+
+PROJECT REQUIREMENTS:
+
+Build a modern, premium, responsive, and fully dynamic portfolio website where all content is managed from Django Admin.
+
+TECH STACK:
+- Django 5
+- Django Template Language (DTL)
+- Bootstrap 5
+- HTML5
+- CSS3
+- JavaScript
+- SQLite (development)
+- PostgreSQL (production ready)
+
+APP STRUCTURE:
+- core
+- portfolio
+
+FEATURES:
+
+1. PROFILE MANAGEMENT
+Create a Profile model that contains:
+- Full Name
+- Designation
+- Professional Title
+- Short Bio
+- Long About Me Content
+- Profile Image
+- Cover Image
+- Resume PDF
+- Email
+- Phone
+- Address
+- GitHub URL
+- LinkedIn URL
+- Facebook URL
+- Twitter/X URL
+- Instagram URL
+
+Only one profile should exist and be editable from admin.
+
+2. SKILLS MANAGEMENT
+Create Skill model:
+- Name
+- Percentage
+- Icon Class
+- Category
+- Sort Order
+
+Display skills with animated progress bars.
+
+3. PROJECT MANAGEMENT
+Create Project model:
+- Title
+- Slug
+- Thumbnail
+- Gallery Images
+- Short Description
+- Full Description
+- Technologies Used
+- GitHub URL
+- Live URL
+- Featured Boolean
+- Created Date
+- Sort Order
+
+Features:
+- Featured Projects Section
+- All Projects Section
+- Project Detail Page
+- Project Gallery Slider
+
+4. EXPERIENCE MANAGEMENT
+Create Experience model:
+- Company Name
+- Position
+- Start Date
+- End Date
+- Is Current Job
+- Description
+- Company Logo
+
+Display as animated timeline.
+
+5. EDUCATION MANAGEMENT
+Create Education model:
+- Institution
+- Degree
+- Faculty
+- Start Year
+- End Year
+- Description
+
+Display as timeline.
+
+6. SERVICE MANAGEMENT
+Create Service model:
+- Title
+- Description
+- Icon
+- Image
+
+Display as service cards.
+
+7. TESTIMONIAL MANAGEMENT
+Create Testimonial model:
+- Client Name
+- Position
+- Company
+- Image
+- Review
+- Rating
+
+Display as carousel slider.
+
+8. BLOG SYSTEM
+Create Blog model:
+- Title
+- Slug
+- Featured Image
+- Short Description
+- Content
+- Author
+- Published Date
+- Is Published
+
+Pages:
+- Blog List
+- Blog Detail
+
+9. CONTACT SYSTEM
+Create ContactMessage model:
+- Name
+- Email
+- Subject
+- Message
+- Created At
+
+Requirements:
+- AJAX Contact Form
+- Success/Error Messages
+- Save messages to database
+- Admin can view messages
+
+10. SITE SETTINGS
+Create SiteSettings singleton model:
+- Site Name
+- Logo
+- Favicon
+- Footer Text
+- Primary Color
+- Secondary Color
+- Meta Title
+- Meta Description
+- Meta Keywords
+- OpenGraph Image
+
+All colors should dynamically update the frontend.
+
+11. SOCIAL LINKS
+Create SocialLink model:
+- Platform
+- URL
+- Icon
+- Active Status
+
+12. SEO FEATURES
+Dynamic SEO:
+- Meta Title
+- Meta Description
+- Open Graph Tags
+- Twitter Cards
+- Canonical URLs
+- Sitemap.xml
+- robots.txt
+
+13. FRONTEND DESIGN
+
+Create a stunning premium UI inspired by:
+- Framer
+- Webflow
+- Awwwards
+- Modern SaaS Landing Pages
+
+Sections:
+- Hero Section
+- About Section
+- Skills Section
+- Experience Timeline
+- Education Timeline
+- Services Section
+- Featured Projects
+- Project Gallery
+- Testimonials
+- Blog Preview
+- Contact Section
+- Footer
+
+14. UI/UX FEATURES
+
+Implement:
+- Dark/Light Mode Toggle
+- Glassmorphism Cards
+- Gradient Backgrounds
+- Scroll Animations
+- AOS Animation Library
+- Typed.js Typing Effect
+- Counter Animations
+- Sticky Navbar
+- Mobile Responsive Design
+- Back To Top Button
+- Loading Screen
+- Smooth Scrolling
+
+15. ADMIN PANEL
+
+Customize Django Admin:
+- Dashboard statistics
+- Image previews
+- Search functionality
+- Filters
+- Inline editing
+- Rich text editor for descriptions
+- Drag-and-drop ordering where possible
+
+16. MEDIA MANAGEMENT
+
+Configure:
+- Media uploads
+- Image optimization
+- Project gallery uploads
+- Profile image uploads
+- Resume uploads
+
+17. SECURITY
+
+Implement:
+- CSRF protection
+- Secure form validation
+- XSS protection
+- SQL injection protection
+- Production-ready settings
+
+18. URL STRUCTURE
+
+/
+/about/
+/projects/
+/projects/<slug>/
+/services/
+/blog/
+/blog/<slug>/
+/contact/
+
+19. TEMPLATE STRUCTURE
+
+templates/
+    base.html
+    index.html
+    about.html
+    projects/
+        list.html
+        detail.html
+    blog/
+        list.html
+        detail.html
+    contact.html
+
+20. DELIVERABLES
+
+Generate:
+- Complete Django models.py
+- admin.py
+- forms.py
+- views.py
+- urls.py
+- context_processors.py
+- template files
+- CSS files
+- JavaScript files
+- Bootstrap integration
+- settings.py configuration
+- media configuration
+- migration-ready code
+
+The final result should be a fully functional, premium-quality portfolio website where every piece of content can be managed from Django Admin without modifying frontend code.

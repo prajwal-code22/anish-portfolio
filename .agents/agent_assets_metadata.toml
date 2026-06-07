@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "PzMVE2RxmDdetEL2oT7Yy"
+uri = "file://artifacts/portfolio/public/images/project-1.png"
+type = "image"
+title = "Fintech dashboard project"
+
+[[generated]]
+id = "Pe8iI6Ke_iSM5KpJWpXRw"
+uri = "file://artifacts/portfolio/public/images/project-2.png"
+type = "image"
+title = "E-commerce app project"
+
+[[generated]]
+id = "_gVXh4mO4W0H246ai82ZO"
+uri = "file://artifacts/portfolio/public/images/project-3.png"
+type = "image"
+title = "AI saas tool project"
+
+[[generated]]
+id = "rMd62qLheqlmmXzUev7GU"
+uri = "file://artifacts/portfolio/public/images/profile.png"
+type = "image"
+title = "Professional developer profile"

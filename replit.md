@@ -1,10 +1,11 @@
-# [Project name]
+# Portfolio Website
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A modern, premium, fully dynamic developer portfolio website where all content is served from a PostgreSQL database via a REST API.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port assigned by workflow)
+- `pnpm --filter @workspace/portfolio run dev` — run the frontend (port assigned by workflow)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -14,6 +15,7 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite, Tailwind CSS v4, Framer Motion, shadcn/ui
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,15 +24,23 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (source of truth for all API contracts)
+- `lib/db/src/schema/portfolio.ts` — all database table definitions
+- `artifacts/api-server/src/routes/portfolio.ts` — all portfolio API route handlers
+- `artifacts/portfolio/src/pages/` — frontend page components
+- `artifacts/portfolio/src/index.css` — theme variables (colors, fonts)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Contract-first: OpenAPI spec drives both Zod validators (server) and React Query hooks (client)
+- All portfolio content (profile, skills, projects, experiences, blog, etc.) stored in PostgreSQL
+- Frontend fetches all data via generated hooks — no hardcoded content
+- Dark/light mode via next-themes, default dark
+- Framer Motion for all animations (scroll-triggered, typing effect, counters, progress bars)
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A single-page portfolio with scrollable sections: Hero, Stats, About, Skills, Experience, Education, Services, Featured Projects, Testimonials, Blog Preview, Contact. Separate pages for /projects, /projects/:slug, /blog, /blog/:slug. AJAX contact form stores messages to DB.
 
 ## User preferences
 
@@ -38,7 +48,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- After any OpenAPI spec change, always run codegen before building the frontend
+- `pnpm --filter @workspace/db run push` must be run after schema changes in `lib/db/src/schema/`
+- The API server must be running for any frontend data to load
 
 ## Pointers
 

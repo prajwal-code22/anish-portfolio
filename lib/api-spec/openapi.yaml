@@ -3,13 +3,17 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Portfolio website API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: contact
+    description: Contact form operations
+  - name: portfolio
+    description: Portfolio data operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,241 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit contact message
+      description: Save a contact form message to the database
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Message submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /contact/messages:
+    get:
+      operationId: listContactMessages
+      tags: [contact]
+      summary: List all contact messages
+      description: Returns all contact messages (admin use)
+      responses:
+        "200":
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContactMessage"
+
+  /profile:
+    get:
+      operationId: getProfile
+      tags: [portfolio]
+      summary: Get portfolio profile
+      description: Returns the portfolio owner's profile data
+      responses:
+        "200":
+          description: Profile data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+
+  /skills:
+    get:
+      operationId: listSkills
+      tags: [portfolio]
+      summary: List skills
+      description: Returns all skills grouped by category
+      responses:
+        "200":
+          description: List of skills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Skill"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [portfolio]
+      summary: List projects
+      description: Returns all projects, optionally filtered by featured
+      parameters:
+        - name: featured
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Filter to featured projects only
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /projects/{slug}:
+    get:
+      operationId: getProject
+      tags: [portfolio]
+      summary: Get project by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Project detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /experiences:
+    get:
+      operationId: listExperiences
+      tags: [portfolio]
+      summary: List work experiences
+      responses:
+        "200":
+          description: List of experiences
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Experience"
+
+  /education:
+    get:
+      operationId: listEducation
+      tags: [portfolio]
+      summary: List education entries
+      responses:
+        "200":
+          description: List of education entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Education"
+
+  /services:
+    get:
+      operationId: listServices
+      tags: [portfolio]
+      summary: List services offered
+      responses:
+        "200":
+          description: List of services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+
+  /testimonials:
+    get:
+      operationId: listTestimonials
+      tags: [portfolio]
+      summary: List testimonials
+      responses:
+        "200":
+          description: List of testimonials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Testimonial"
+
+  /blog:
+    get:
+      operationId: listBlogPosts
+      tags: [portfolio]
+      summary: List blog posts
+      responses:
+        "200":
+          description: List of published blog posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogPost"
+
+  /blog/{slug}:
+    get:
+      operationId: getBlogPost
+      tags: [portfolio]
+      summary: Get blog post by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Blog post detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /stats:
+    get:
+      operationId: getPortfolioStats
+      tags: [portfolio]
+      summary: Get portfolio summary stats
+      description: Returns aggregated counts for the hero/about section
+      responses:
+        "200":
+          description: Stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +273,252 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    ContactInput:
+      type: object
+      required: [name, email, subject, message]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          format: email
+        subject:
+          type: string
+          minLength: 1
+        message:
+          type: string
+          minLength: 1
+
+    ContactMessage:
+      type: object
+      required: [id, name, email, subject, message, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    Profile:
+      type: object
+      required: [id, fullName, designation, shortBio]
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        designation:
+          type: string
+        professionalTitle:
+          type: string
+        shortBio:
+          type: string
+        aboutContent:
+          type: ["string", "null"]
+        profileImageUrl:
+          type: ["string", "null"]
+        coverImageUrl:
+          type: ["string", "null"]
+        resumeUrl:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        githubUrl:
+          type: ["string", "null"]
+        linkedinUrl:
+          type: ["string", "null"]
+        twitterUrl:
+          type: ["string", "null"]
+        instagramUrl:
+          type: ["string", "null"]
+        facebookUrl:
+          type: ["string", "null"]
+
+    Skill:
+      type: object
+      required: [id, name, percentage, category]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        percentage:
+          type: integer
+        iconClass:
+          type: ["string", "null"]
+        category:
+          type: string
+        sortOrder:
+          type: integer
+
+    Project:
+      type: object
+      required: [id, title, slug, shortDescription, technologies, featured, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        galleryImages:
+          type: array
+          items:
+            type: string
+        shortDescription:
+          type: string
+        fullDescription:
+          type: ["string", "null"]
+        technologies:
+          type: array
+          items:
+            type: string
+        githubUrl:
+          type: ["string", "null"]
+        liveUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        sortOrder:
+          type: integer
+
+    Experience:
+      type: object
+      required: [id, companyName, position, startDate, isCurrent]
+      properties:
+        id:
+          type: integer
+        companyName:
+          type: string
+        position:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: ["string", "null"]
+        isCurrent:
+          type: boolean
+        description:
+          type: ["string", "null"]
+        companyLogoUrl:
+          type: ["string", "null"]
+
+    Education:
+      type: object
+      required: [id, institution, degree, startYear, endYear]
+      properties:
+        id:
+          type: integer
+        institution:
+          type: string
+        degree:
+          type: string
+        faculty:
+          type: ["string", "null"]
+        startYear:
+          type: integer
+        endYear:
+          type: ["integer", "null"]
+        description:
+          type: ["string", "null"]
+
+    Service:
+      type: object
+      required: [id, title, description]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+
+    Testimonial:
+      type: object
+      required: [id, clientName, position, company, review, rating]
+      properties:
+        id:
+          type: integer
+        clientName:
+          type: string
+        position:
+          type: string
+        company:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        review:
+          type: string
+        rating:
+          type: integer
+
+    BlogPost:
+      type: object
+      required: [id, title, slug, shortDescription, publishedDate, isPublished]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        featuredImageUrl:
+          type: ["string", "null"]
+        shortDescription:
+          type: string
+        content:
+          type: ["string", "null"]
+        author:
+          type: ["string", "null"]
+        publishedDate:
+          type: string
+          format: date-time
+        isPublished:
+          type: boolean
+
+    PortfolioStats:
+      type: object
+      required: [totalProjects, totalSkills, totalExperiences, yearsOfExperience]
+      properties:
+        totalProjects:
+          type: integer
+        totalSkills:
+          type: integer
+        totalExperiences:
+          type: integer
+        yearsOfExperience:
+          type: integer
+        totalBlogPosts:
+          type: integer
+        totalTestimonials:
+          type: integer
